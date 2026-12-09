@@ -1,4 +1,5 @@
 import model.entities.Task;
+import model.entities.TaskList;
 import model.enums.TaskStatus;
 
 public class Main {
@@ -9,5 +10,7 @@ public class Main {
 
         System.out.println(task1);
         System.out.println(task2);
+
+        TaskList taskList = new TaskList();        
     }
 }
