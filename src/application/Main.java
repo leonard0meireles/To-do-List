@@ -1,7 +1,6 @@
 import model.entities.Task;
 import model.entities.TaskList;
 import model.enums.TaskStatus;
-import model.utils.LinkedList;
 
 public class Main {
     public static void main(String[] args) {
@@ -16,8 +15,8 @@ public class Main {
         taskList.addTask(task1, null);
         taskList.addTask(task2, null);
 
-        util.showTasks(taskList.getTasks());
-
+        //util.showTasks(taskList.getTasks());
+        taskList.forEach(System.out::println);
 
     }
 
@@ -34,7 +33,7 @@ public class Main {
                 return;
             }
             System.out.println(String.format("%d: %s | Tag: %s | Status: %s", item.getId(), item.getDescription(),
-                    item.getTag(), item.geStatus().getValue()));
+                    item.getTag(), item.getStatus().getValue()));
         }
     }
 }

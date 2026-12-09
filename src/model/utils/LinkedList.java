@@ -1,7 +1,6 @@
 package model.utils;
 
 import java.util.Iterator;
-import java.util.function.Consumer;
 
 /**
  * Linked list implemented by the author to understand how it works.
@@ -23,16 +22,17 @@ public class LinkedList<T> implements Iterable<T> {
      * @param T
      * @param item
      */
-    public <T> void addAtStart(T item) {
+    public void addAtStart(T item) {
         Node<T> node = new Node<T>(item);
         if (this.isEmpty()) {
             setHead(node);
-            setSize(1);
+            size++;
             return;
         }
         Node<T> aux = getHead();
         setHead(node);
         node.setNext(aux);
+        size++;
     }
 
     /**
@@ -41,7 +41,7 @@ public class LinkedList<T> implements Iterable<T> {
      * @param T
      * @param item
      */
-    public <T> void addAtEnd(T item) {
+    public void addAtEnd(T item) {
         Node node = new Node<T>(item);
         if (this.isEmpty()) {
             this.head = node;
@@ -49,7 +49,7 @@ public class LinkedList<T> implements Iterable<T> {
             return;
         }
 
-        Node current = this.head;
+        Node<T> current = this.head;
         while (current.getNext() != null) {
             current = current.getNext();
         }
@@ -79,12 +79,12 @@ public class LinkedList<T> implements Iterable<T> {
      * @return node
      * @throws null if the index is out of bounds.
      */
-    private <T> Node getNode(int index) {
+    private Node<T> getNode(int index) {
         if (index < 0 || index > this.size()) {
             return null;
         }
         int i = 0;
-        Node current = this.getHead();
+        Node<T> current = this.getHead();
         while (i != index) {
             current = current.getNext();
             i++;
@@ -100,7 +100,7 @@ public class LinkedList<T> implements Iterable<T> {
      * @param element
      * @param position
      */
-    public <T> void addAtPosition(int position, T element) {
+    public void addAtPosition(int position, T element) {
         if (position == 0) {
             this.addAtStart(element);
             return;
@@ -110,7 +110,7 @@ public class LinkedList<T> implements Iterable<T> {
             return;
         }
         Node node = new Node<T>(element);
-        Node aux = getNode(position - 1);
+        Node<T> aux = getNode(position - 1);
         node.setNext(aux.getNext());
         aux.setNext(node);
         this.setSize(this.size() + 1);
@@ -124,7 +124,7 @@ public class LinkedList<T> implements Iterable<T> {
      *         list.
      */
     public int indexOf(T element) {
-        Node current = this.head;
+        Node<T> current = this.head;
         int i = 0;
         while (current != null) {
             if (current.getValue().equals(element)) {
@@ -201,7 +201,7 @@ public class LinkedList<T> implements Iterable<T> {
      * print nodes in the linked list.
      */
     public void printLinkedList() {
-        Node current = this.head;
+        Node<T> current = this.head;
         while (current != null) {
             System.out.println(current.value);
             current = current.next;
@@ -233,7 +233,7 @@ public class LinkedList<T> implements Iterable<T> {
         return this.head;
     }
 
-    private void setHead(Node node) {
+    private void setHead(Node<T> node) {
         this.head = node;
     }
 
@@ -252,11 +252,6 @@ public class LinkedList<T> implements Iterable<T> {
 
     public Node<T> getTail() {
         return this.getNode(size - 1);
-    }
-
-    @Override
-    public void forEach(Consumer<? super T> action) {
-        Iterable.super.forEach(action);
     }
 
     @Override
@@ -291,11 +286,7 @@ public class LinkedList<T> implements Iterable<T> {
 
     class LinkedListIterator implements Iterator<T> {
 
-        Node<T> current;
-
-        public LinkedListIterator(LinkedList list) {
-            current = list.getHead();
-        }
+        Node<T> current = head;
 
         @Override
         public boolean hasNext() {
@@ -309,23 +300,13 @@ public class LinkedList<T> implements Iterable<T> {
             return value;
         }
 
-        @Override
-        public void remove() {
-            Iterator.super.remove();
-        }
-
-        @Override
-        public void forEachRemaining(Consumer<? super T> action) {
-            Iterator.super.forEachRemaining(action);
-        }
-
     }
 
-    class Node<T> {
+    private static class Node<T> {
         private T value;
         private Node<T> next;
 
-        public Node(T value) {
+        public Node (T value) {
             this.value = value;
             this.next = null;
         }
