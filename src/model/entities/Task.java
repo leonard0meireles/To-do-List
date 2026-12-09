@@ -3,26 +3,26 @@ package model.entities;
 import model.enums.TaskStatus;
 
 public class Task {
-    private int id;
+    private Integer id;
     private String description;
     private String tag;
     private TaskStatus status;
 
-    public Task(int id, String description, String tag){
+    public Task(Integer id, String description, String tag){
         this.id = id;
         this.description = description;
         this.tag = tag;
         this.status = TaskStatus.PENDING;
     }
 
-    public Task(int id, String description, String tag, TaskStatus status){
+    public Task(Integer id, String description, String tag, TaskStatus status){
         this.id = id;
         this.description = description;
         this.tag = tag;
         this.status = status;
     }
 
-    public int getId(){
+    public Integer getId(){
         return this.id;
     }
 
@@ -42,7 +42,7 @@ public class Task {
         this.tag = tag;
     }
 
-    public TaskStatus geStatus(){
+    public TaskStatus getStatus(){
         return this.status;
     }
 
@@ -56,4 +56,5 @@ public class Task {
         builder.append(String.format("%d: %s | Tag: %s | Status: %s", this.id, this.description, this.tag, this.status.getValue()));
         return builder.toString();
     }
+
 }
