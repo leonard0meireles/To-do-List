@@ -68,6 +68,14 @@ public class TaskList implements Iterable<Task>{
         this.tasks.addAtPosition(index, task);
     }
 
+    public Boolean removeTaskById(int id){
+        Task taskItem = this.getTaskById(id);
+        if(taskItem != null){
+            return this.tasks.remove(taskItem);
+        }
+        return null;
+    }
+
     @Override
     public String toString() {
         return "TaskList [tasks=" + tasks + "]";

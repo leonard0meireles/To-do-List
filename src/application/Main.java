@@ -27,16 +27,16 @@ public class Main {
         taskList.addTask(task7);
 
         // 1 - Get All Tasks
-        //Util.showTasks(taskList.getTasks());
+        Util.showTasks(taskList.getTasks());
         // taskList.forEach(System.out::println);
 
         // 2 - Get tasks by tag
         // System.out.println("\nShow tasks by Work: ");
-        // Task[] tasksByTag = taskList.getTasksByTag("Work");
-        // util.showTasks(tasksByTag);
+        //Task[] tasksByTag = taskList.getTasksByTag("Work");
+        //Util.showTasks(tasksByTag);
 
-        System.out.println("\nShow tasks by Study: ");
-        Util.showTasks(taskList.getTasksByTag("Study"));
+        //System.out.println("\nShow tasks by Study: ");
+        //Util.showTasks(taskList.getTasksByTag("Study"));
 
         // System.out.println("\nShow tasks by jobs: ");
         // util.showTasks(taskList.getTasksByTag("jobs"));
@@ -51,5 +51,26 @@ public class Main {
 
         System.out.println("\nGet task by id: 120");
         Util.showTask(taskList.getTaskById(120));*/
+
+        // 4 - Remove task by id
+        int id = 3;
+        System.out.println(String.format("\nRemove task id: %d", id));
+        taskList.removeTaskById(id);
+        Util.showTasks(taskList.getTasks());
+    
+        id = 6;
+        System.out.println(String.format("\nRemove task id: %d", id));
+        taskList.removeTaskById(id);
+        Util.showTasks(taskList.getTasks());
+    
+        id = 7;
+        System.out.println(String.format("\nRemove task id: %d", id));
+        taskList.removeTaskById(id);
+        Util.showTasks(taskList.getTasks());
+    
+        id = 120;
+        System.out.println(String.format("\nRemove task id: %d", id));
+        taskList.removeTaskById(id);
+        Util.showTasks(taskList.getTasks());
     }
 }
