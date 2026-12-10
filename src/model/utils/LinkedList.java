@@ -77,7 +77,6 @@ public class LinkedList<T> implements Iterable<T> {
      * 
      * @param index
      * @return node
-     * @throws null if the index is out of bounds.
      */
     private Node<T> getNode(int index) {
         if (index < 0 || index > this.size()) {
@@ -256,7 +255,7 @@ public class LinkedList<T> implements Iterable<T> {
 
     @Override
     public Iterator<T> iterator() {
-        return new LinkedListIterator(this);
+        return new LinkedListIterator();
     }
 
     public Object[] toArray() {

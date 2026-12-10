@@ -4,9 +4,9 @@ Implementar uma aplicação de lista de tarefas utilizando listas encadeadas. Ca
 
 - Implementar as seguintes operações:
 
-    - ~Inserir uma tarefa na lista (parâmetro opcional: posição. Se não for informada, insere ao final)~;
+    - ~~Inserir uma tarefa na lista (parâmetro opcional: posição. Se não for informada, insere ao final)~~;
 
-    - Retornar lista com tarefas de um dado tipo;
+    - ~~Retornar lista com tarefas de um dado tipo~~;
 
     - Buscar tarefa por id;
 

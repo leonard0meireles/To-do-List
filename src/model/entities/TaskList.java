@@ -16,12 +16,32 @@ public class TaskList implements Iterable<Task>{
         return Arrays.stream(tasks.toArray()).map(x -> (Task) x).toArray(Task[]::new);
     }
 
+    public Task[] getTasksByTag(String tag){
+        Task current = this.tasks.get(0);
+        int i = 0;
+        int j = 0;
+        Task[] tasksByTag = new Task[this.tasks.size()];
+        while(current != null){
+            if(current.getTag().toLowerCase().equals(tag.toLowerCase())){
+                tasksByTag[j] = current;
+                j++;
+            }
+            i++;
+            current = this.tasks.get(i);
+        }
+        return tasksByTag;
+    }
+
     public Task getFirst(){
         return tasks.get(0);
     }
 
     public Task getLast(){
         return tasks.get(tasks.size() - 1);
+    }
+
+    public void addTask(Task task) {
+        this.tasks.addAtEnd(task);
     }
 
     public void addTask(Task task, Integer index) {
@@ -37,7 +57,7 @@ public class TaskList implements Iterable<Task>{
 
     @Override
     public String toString() {
-        return "TaskList [tasks=" + tasks + ", toString()=" + super.toString() + "]";
+        return "TaskList [tasks=" + tasks + "]";
     }
 
     @Override
