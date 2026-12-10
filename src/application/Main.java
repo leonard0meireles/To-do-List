@@ -1,6 +1,7 @@
 import model.entities.Task;
 import model.entities.TaskList;
 import model.enums.TaskStatus;
+import model.utils.Util;
 
 public class Main {
     public static void main(String[] args) {
@@ -25,40 +26,30 @@ public class Main {
         taskList.addTask(task6);
         taskList.addTask(task7);
 
-
         // 1 - Get All Tasks
-        util.showTasks(taskList.getTasks());
-        //taskList.forEach(System.out::println);
+        //Util.showTasks(taskList.getTasks());
+        // taskList.forEach(System.out::println);
 
         // 2 - Get tasks by tag
-        System.out.println("\nShow tasks by Work: ");
-        Task[] tasksByTag = taskList.getTasksByTag("Work");
-        util.showTasks(tasksByTag);
+        // System.out.println("\nShow tasks by Work: ");
+        // Task[] tasksByTag = taskList.getTasksByTag("Work");
+        // util.showTasks(tasksByTag);
 
-        // 3 - Get tasks by tag
         System.out.println("\nShow tasks by Study: ");
-        util.showTasks(taskList.getTasksByTag("Study"));
+        Util.showTasks(taskList.getTasksByTag("Study"));
 
-        // 3 - Get tasks by tag
-        System.out.println("\nShow tasks by jobs: ");
-        util.showTasks(taskList.getTasksByTag("jobs"));
-        
+        // System.out.println("\nShow tasks by jobs: ");
+        // util.showTasks(taskList.getTasksByTag("jobs"));
 
-    }
+        // 3 - Get task by id:
 
-    static class util {
-        public static void showTasks(Task[] list) {
-            for (Task item : list) {
-                showTask(item);
-            }
-        }
+        /*System.out.println("\nGet task by id: 2");
+        Util.showTask(taskList.getTaskById(2));
 
-        public static void showTask(Task item) {
-            if (item == null) {
-                return;
-            }
-            System.out.println(String.format("%d: %s | Tag: %s | Status: %s", item.getId(), item.getDescription(),
-                    item.getTag(), item.getStatus().getValue()));
-        }
+        System.out.println("\nGet task by id: 7");
+        Util.showTask(taskList.getTaskById(7));
+
+        System.out.println("\nGet task by id: 120");
+        Util.showTask(taskList.getTaskById(120));*/
     }
 }

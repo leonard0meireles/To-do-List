@@ -1,5 +1,6 @@
 package model.entities;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 
@@ -12,6 +13,19 @@ public class TaskList implements Iterable<Task>{
         this.tasks = new LinkedList<Task>();
     }
 
+    public Task getTaskById(int id){
+        Task current = this.tasks.get(0);
+        int i = 1;
+        while(current != null){
+            if(current.getId() == id){
+                return current;
+            }
+            current = this.tasks.get(i);
+            i++;
+        }
+        return null;
+    }
+
     public Task[] getTasks() {
         return Arrays.stream(tasks.toArray()).map(x -> (Task) x).toArray(Task[]::new);
     }
@@ -19,17 +33,16 @@ public class TaskList implements Iterable<Task>{
     public Task[] getTasksByTag(String tag){
         Task current = this.tasks.get(0);
         int i = 0;
-        int j = 0;
-        Task[] tasksByTag = new Task[this.tasks.size()];
+        ArrayList<Task> tasksByTag = new ArrayList<>();
         while(current != null){
             if(current.getTag().toLowerCase().equals(tag.toLowerCase())){
-                tasksByTag[j] = current;
-                j++;
+                tasksByTag.add(current);
+                i++;
             }
-            i++;
             current = this.tasks.get(i);
+            i++;
         }
-        return tasksByTag;
+        return Arrays.stream(tasksByTag.toArray()).map(x -> (Task) x).toArray(Task[]::new);
     }
 
     public Task getFirst(){
