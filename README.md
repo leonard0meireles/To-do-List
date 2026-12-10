@@ -8,7 +8,7 @@ Implementar uma aplicação de lista de tarefas utilizando listas encadeadas. Ca
 
     - ~~Retornar lista com tarefas de um dado tipo~~;
 
-    - Buscar tarefa por id;
+    - ~~Buscar tarefa por id~~;
 
     - Deletar tarefa por id;
 
