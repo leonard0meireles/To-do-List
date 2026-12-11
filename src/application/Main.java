@@ -53,7 +53,7 @@ public class Main {
         Util.showTask(taskList.getTaskById(120));*/
 
         // 4 - Remove task by id
-        int id = 3;
+        /*int id = 3;
         System.out.println(String.format("\nRemove task id: %d", id));
         taskList.removeTaskById(id);
         Util.showTasks(taskList.getTasks());
@@ -71,6 +71,15 @@ public class Main {
         id = 120;
         System.out.println(String.format("\nRemove task id: %d", id));
         taskList.removeTaskById(id);
-        Util.showTasks(taskList.getTasks());
+        Util.showTasks(taskList.getTasks());*/
+        
+        // 5 - Mark a task as completed by id
+        int id = 1;
+        System.out.println(String.format("\nSet task %d to completed...", id));
+        Util.showTask(taskList.setTaskToComplete(id));
+
+        id = 120;
+        System.out.println(String.format("\nSet task %d to completed...", id));
+        Util.showTask(taskList.setTaskToComplete(id));
     }
 }

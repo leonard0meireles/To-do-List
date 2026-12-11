@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+import model.enums.TaskStatus;
 import model.utils.LinkedList;
 
 public class TaskList implements Iterable<Task>{
@@ -96,15 +97,17 @@ public class TaskList implements Iterable<Task>{
     }
 
     /**
-     * Set a Task status to complete by id.
+     * Set a Task status to complete by id. If id is invalid, return null. Else return Task object. 
      * @param id
-     * @throws NoSuchElementException if id is invalid.
+     * @return Task
      */
-    public void setTaskToComplete(int id){
+    public Task setTaskToComplete(int id){
         Task taskItem = this.getTaskById(id);
         if(taskItem == null){
-            throw new NoSuchElementException();
+            return null;
         }
+        taskItem.setStatus(TaskStatus.COMPLETED);
+        return taskItem;
     }
 
     /**

@@ -12,7 +12,7 @@ Implementar uma aplicação de lista de tarefas utilizando listas encadeadas. Ca
 
     - ~~Deletar tarefa por id~~;
 
-    - Marcar uma tarefa como concluída por id;
+    - ~~Marcar uma tarefa como concluída por id~~;
 
     - Editar descrição, tipo, status de uma tarefa por id;
 
