@@ -1,19 +1,33 @@
 # To-do-List
-Implementar uma aplicação de lista de tarefas utilizando listas encadeadas. Cada nó da lista deverá representar uma tarefa.
-- ~Uma tarefa deve ter os campos: id, descrição, tipo, status (pendente | concluida).~
 
-- Implementar as seguintes operações:
+É um sistema de lista de tarefas utilizando listas encadeadas feito pelo [Leonardo](https://www.linkedin.com/in/leonardo-f-meireles/) em que na aplicação de uma lista de tarefas utilizando listas encadeadas cada nó representa uma tarefa.
 
-    - ~~Inserir uma tarefa na lista (parâmetro opcional: posição. Se não for informada, insere ao final)~~;
+## Modelo de domínio WIP
+Uma tarefa tem os campos: id, descrição, tipo, status (pendente | concluida).
 
-    - ~~Retornar lista com tarefas de um dado tipo~~;
+## GIFs
 
-    - ~~Buscar tarefa por id~~;
+### Get Tasks
+![get_tasks](assets\get_all_tasks.GIF)
 
-    - ~~Deletar tarefa por id~~;
+### Get Tasks by tag
+![get_tasks_by_tag](assets\get_tasks_by_tag.GIF)
 
-    - ~~Marcar uma tarefa como concluída por id~~;
+### Get Task by Id
+![get_task_by_id](assets\get_task_by_id.GIF)
 
-    - ~~Editar descrição, tipo, status de uma tarefa por id~~;
+### Remove task by Id
+![remove_task_by_id](assets\remove_task.GIF)
 
-    - ~~Reposicionar uma tarefa, caso a posição de destino não exista, não muda a tarefa de posição~~.
+### Set Task to Complete by Id
+![set_task_to_complete](assets\set_task_complete.GIF)
+
+### Update Task data
+![update_task_data](assets\update_task.GIF)
+
+### Move Task
+![move_task](assets\move_task.GIF)
+
+## Technologies
+- Java 25 LTS
+- Git 2.56.1.windows 2

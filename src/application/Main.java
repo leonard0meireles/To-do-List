@@ -27,12 +27,12 @@ public class Main {
         taskList.addTask(task7);
 
         // 1 - Get All Tasks
-        Util.showTasks(taskList.getTasks());
-        System.out.println();
+        //Util.showTasks(taskList.getTasks());
+        //System.out.println();
         // taskList.forEach(System.out::println);
 
         // 2 - Get tasks by tag
-        // System.out.println("\nShow tasks by Work: ");
+        //System.out.println("\nShow tasks by Work: ");
         //Task[] tasksByTag = taskList.getTasksByTag("Work");
         //Util.showTasks(tasksByTag);
 
@@ -91,7 +91,7 @@ public class Main {
         Util.showTask(taskList.setTaskDataById(120, taskUpdate));*/
 
         //7 - Move Task
-        System.out.println("\nMove task 7... ");
+        /*System.out.println("\nMove task 7... ");
         taskList.move(7, 1);
         Util.showTasks(taskList.getTasks());
         
@@ -101,6 +101,6 @@ public class Main {
 
         System.out.println("\nMove task 4... ");
         taskList.move(6, 7);
-        Util.showTasks(taskList.getTasks());
+        Util.showTasks(taskList.getTasks());*/
     }
 }
