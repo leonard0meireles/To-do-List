@@ -28,6 +28,7 @@ public class Main {
 
         // 1 - Get All Tasks
         Util.showTasks(taskList.getTasks());
+        System.out.println();
         // taskList.forEach(System.out::println);
 
         // 2 - Get tasks by tag
@@ -74,12 +75,19 @@ public class Main {
         Util.showTasks(taskList.getTasks());*/
         
         // 5 - Mark a task as completed by id
-        int id = 1;
+        /*int id = 1;
         System.out.println(String.format("\nSet task %d to completed...", id));
         Util.showTask(taskList.setTaskToComplete(id));
 
         id = 120;
         System.out.println(String.format("\nSet task %d to completed...", id));
-        Util.showTask(taskList.setTaskToComplete(id));
+        Util.showTask(taskList.setTaskToComplete(id)); */
+
+        // 6 - Update Task data
+        System.out.println("Update Task data: ");
+        Task taskUpdate = new Task(null, "Reading working article", "Work", TaskStatus.COMPLETED);
+        Util.showTask(taskList.setTaskDataById(7, taskUpdate));
+        System.out.println();
+        Util.showTask(taskList.setTaskDataById(120, taskUpdate));
     }
 }

@@ -14,6 +14,6 @@ Implementar uma aplicação de lista de tarefas utilizando listas encadeadas. Ca
 
     - ~~Marcar uma tarefa como concluída por id~~;
 
-    - Editar descrição, tipo, status de uma tarefa por id;
+    - ~~Editar descrição, tipo, status de uma tarefa por id~~;
 
     - Reposicionar uma tarefa, caso a posição de destino não exista, não muda a tarefa de posição.

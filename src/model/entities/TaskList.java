@@ -109,7 +109,22 @@ public class TaskList implements Iterable<Task>{
         taskItem.setStatus(TaskStatus.COMPLETED);
         return taskItem;
     }
-
+    /**
+     * Set the data in Task fields Description, Tag and Status by id. If id is invalid will return Task object without modifications, else will set the data by the item param and return a Task object with the new data.
+     * @param id
+     * @param item
+     * @return Task
+     */
+    public Task setTaskDataById(int id, Task item){
+        Task taskItem = this.getTaskById(id);
+        if(taskItem == null){
+            return taskItem;
+        }
+        taskItem.setDescription(item.getDescription());
+        taskItem.setTag(item.getTag());
+        taskItem.setStatus(item.getStatus());
+        return taskItem;
+    }
     /**
      * Removes a Task by id
      * @param id
