@@ -3,7 +3,6 @@ package model.entities;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 
 import model.enums.TaskStatus;
 import model.utils.LinkedList;
@@ -94,6 +93,26 @@ public class TaskList implements Iterable<Task>{
             return;
         }
         this.tasks.addAtPosition(index, task);
+    }
+    /**
+     * Moves the Task by id to another position. If the operation was sucessed will return true, else if the task position is equal to the target position will return false. If target index is less than zero or higher the list size will throw IndexOutOfBoundsException. 
+     * @param id
+     * @param targetIndex
+     * @return boolean
+     * @throws IndexOutOfBoundsException
+     */
+    public boolean move(int id, int targetIndex){
+        if(targetIndex < 0 || targetIndex > this.tasks.size()){
+            throw new IndexOutOfBoundsException(String.format("targetIndex %d is out of bounds of lenght %d", targetIndex, this.tasks.size()));
+        }
+        Task taskItem = this.getTaskById(id);
+        Integer sourceIndex = this.tasks.indexOf(taskItem);
+        if(sourceIndex != null && sourceIndex != targetIndex){
+            this.tasks.removeAtPosition(sourceIndex);
+            this.tasks.addAtPosition(targetIndex, taskItem);
+            return true;
+        }
+        return false;
     }
 
     /**

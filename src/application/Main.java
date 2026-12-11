@@ -84,10 +84,23 @@ public class Main {
         Util.showTask(taskList.setTaskToComplete(id)); */
 
         // 6 - Update Task data
-        System.out.println("Update Task data: ");
+        /*System.out.println("Update Task data: ");
         Task taskUpdate = new Task(null, "Reading working article", "Work", TaskStatus.COMPLETED);
         Util.showTask(taskList.setTaskDataById(7, taskUpdate));
         System.out.println();
-        Util.showTask(taskList.setTaskDataById(120, taskUpdate));
+        Util.showTask(taskList.setTaskDataById(120, taskUpdate));*/
+
+        //7 - Move Task
+        System.out.println("\nMove task 7... ");
+        taskList.move(7, 1);
+        Util.showTasks(taskList.getTasks());
+        
+        System.out.println("\nMove task 3... ");
+        taskList.move(3, 5);
+        Util.showTasks(taskList.getTasks());
+
+        System.out.println("\nMove task 4... ");
+        taskList.move(6, 7);
+        Util.showTasks(taskList.getTasks());
     }
 }
