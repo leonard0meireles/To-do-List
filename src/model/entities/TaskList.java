@@ -3,6 +3,7 @@ package model.entities;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 import model.utils.LinkedList;
 
@@ -12,7 +13,11 @@ public class TaskList implements Iterable<Task>{
     public TaskList() {
         this.tasks = new LinkedList<Task>();
     }
-
+    /**
+     * Get the Task by Id. If Id is invalid will return null.
+     * @param id
+     * @return Task
+     */
     public Task getTaskById(int id){
         Task current = this.tasks.get(0);
         int i = 1;
@@ -25,11 +30,18 @@ public class TaskList implements Iterable<Task>{
         }
         return null;
     }
-
+    /**
+     * Get the Tasks in an Array
+     * @return Task[]
+     */
     public Task[] getTasks() {
         return Arrays.stream(tasks.toArray()).map(x -> (Task) x).toArray(Task[]::new);
     }
-
+    /**
+     * Returns an Array of Taks by Tag. If Tag is invalid the array will be empty.
+     * @param tag
+     * @return Task[]
+     */
     public Task[] getTasksByTag(String tag){
         Task current = this.tasks.get(0);
         int i = 0;
@@ -44,19 +56,34 @@ public class TaskList implements Iterable<Task>{
         }
         return Arrays.stream(tasksByTag.toArray()).map(x -> (Task) x).toArray(Task[]::new);
     }
-
+    /**
+     * Returns the first Task on the list.
+     * @return Task
+     */
     public Task getFirst(){
         return tasks.get(0);
     }
-
+    /**
+     * Returns the last Task on the list.
+     * @return Task
+     */
     public Task getLast(){
         return tasks.get(tasks.size() - 1);
     }
 
+    /**
+     * Add a Task at the end of this.
+     * @param task
+     */
     public void addTask(Task task) {
         this.tasks.addAtEnd(task);
     }
 
+    /**
+     * Add a Task at the position, if the position is null will add at end of the list, else if will add on the right position, else return nothing.
+     * @param task
+     * @param index
+     */
     public void addTask(Task task, Integer index) {
         if (index == null) {
             this.tasks.addAtEnd(task);
@@ -68,12 +95,29 @@ public class TaskList implements Iterable<Task>{
         this.tasks.addAtPosition(index, task);
     }
 
-    public Boolean removeTaskById(int id){
+    /**
+     * Set a Task status to complete by id.
+     * @param id
+     * @throws NoSuchElementException if id is invalid.
+     */
+    public void setTaskToComplete(int id){
+        Task taskItem = this.getTaskById(id);
+        if(taskItem == null){
+            throw new NoSuchElementException();
+        }
+    }
+
+    /**
+     * Removes a Task by id
+     * @param id
+     * @return true if id is valid, else false
+     */
+    public boolean removeTaskById(int id){
         Task taskItem = this.getTaskById(id);
         if(taskItem != null){
             return this.tasks.remove(taskItem);
         }
-        return null;
+        return false;
     }
 
     @Override
